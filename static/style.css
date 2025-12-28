@@ -1,0 +1,62 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+/* Hero section with college background image */
+.hero {
+    position: relative;
+    height: 60vh;
+    min-height: 360px;
+    display: flex;
+    align-items: center;
+    background-image: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1900&q=80&ixlib=rb-4.0.3&s=');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 40px 15px;
+}
+
+.hero .btn {
+    min-width: 160px;
+}
+
+/* Main container tweaks */
+.container {
+    text-align: center;
+}
+
+.form {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+input, button {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0;
+}
+
+/* Responsive spacing */
+@media (max-width: 576px) {
+    .hero { height: 50vh; }
+    .hero-content { padding: 30px 10px; }
+}

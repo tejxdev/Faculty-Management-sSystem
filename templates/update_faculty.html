@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Update Faculty</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+	<link rel="stylesheet" href="/static/style.css">
+	<style>
+		body { background: linear-gradient(135deg,#fff1f0 0%,#e6fffa 100%); }
+		.card-accent { border-radius: 12px; overflow: hidden; }
+		.accent-side { background: linear-gradient(180deg,#ff6b6b,#ff8a80); color: white; display:flex; align-items:center; justify-content:center; }
+		.accent-side h3{ font-weight:700; font-size:1.1rem; margin:0 20px; }
+		.form-control:focus { box-shadow: 0 0 0 0.2rem rgba(255,107,107,.18); }
+		.btn-update { background-image: linear-gradient(90deg,#28a745,#20c997); border: none; }
+	</style>
+</head>
+<body>
+
+	<div class="container">
+		<div class="row justify-content-center">
+			<div class="col-md-9 col-lg-8">
+				<div class="card shadow-sm my-5 card-accent">
+					<div class="row g-0">
+						<div class="col-md-4 d-none d-md-flex accent-side">
+							<h3>Update Faculty<br>Details</h3>
+						</div>
+						<div class="col-md-8 bg-white">
+							<div class="card-body p-4">
+								<h4 class="card-title mb-1">Update Faculty</h4>
+								<p class="text-muted small mb-3">Edit the fields and click Update to save changes.</p>
+								<form method="post" novalidate>
+									<div class="form-floating mb-2">
+										<input id="name" name="name" type="text" class="form-control" placeholder="Name" value="{{faculty.name}}" required>
+										<label for="name">Name</label>
+									</div>
+									<div class="form-floating mb-2">
+										<input id="email" name="email" type="email" class="form-control" placeholder="name@example.com" value="{{faculty.email}}" required>
+										<label for="email">Email address</label>
+									</div>
+									<div class="form-floating mb-2">
+										<input id="department" name="department" type="text" class="form-control" placeholder="Department" value="{{faculty.department}}">
+										<label for="department">Department</label>
+									</div>
+									<div class="form-floating mb-2">
+										<input id="phone" name="phone" type="tel" class="form-control" placeholder="Phone" value="{{faculty.phone}}">
+										<label for="phone">Phone</label>
+									</div>
+									<div class="form-floating mb-3">
+										<input id="qualification" name="qualification" type="text" class="form-control" placeholder="Qualification" value="{{faculty.qualification}}">
+										<label for="qualification">Qualification</label>
+									</div>
+									<div class="d-flex gap-2">
+										<button type="submit" class="btn btn-update flex-grow-1 btn-lg">Update</button>
+										<a href="/view" class="btn btn-outline-secondary btn-lg">Back</a>
+									</div>
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

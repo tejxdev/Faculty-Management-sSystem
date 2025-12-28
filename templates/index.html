@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Faculty Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content text-center text-white">
+                <div class="d-flex justify-content-end mb-3">
+                        {% if session.logged_in %}
+                            <div class="me-2">Hello, {{ session.username }}</div>
+                            <a href="/logout" class="btn btn-sm btn-outline-light">Logout</a>
+                        {% else %}
+                            <a href="/login" class="btn btn-sm btn-light">Admin Login</a>
+                        {% endif %}
+                </div>
+                <h1 class="display-4 fw-bold">Faculty Management System</h1>
+                <p class="lead mb-4">Manage faculty details quickly and efficiently</p>
+                <div>
+                        <a href="/add" class="btn btn-light btn-lg me-2">Add Faculty</a>
+                        <a href="/view" class="btn btn-outline-light btn-lg">View Faculty</a>
+                </div>
+        </div>
+</header>
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <div class="container mt-3">
+            {% for category, msg in messages %}
+                <div class="alert alert-{{category}}">{{ msg }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+
+<main class="container my-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2 text-center">
+            <p class="text-muted">Use the buttons above to add or view faculty records.</p>
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
